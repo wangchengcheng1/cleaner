@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C Drive Cleaner — Windows 11</title>
+  <meta name="description" content="Windows 11 C Drive Cleaner — scan and safely move junk files to the Recycle Bin" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🧹</span>
+        <div>
+          <h1>C Drive Cleaner</h1>
+          <p class="logo-sub">Windows 11 · Safe Clean · Moves to Recycle Bin</p>
+        </div>
+      </div>
+      <div class="header-badge">
+        <span id="ws-status" class="ws-badge disconnected">● Connecting...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Disk Usage Card -->
+    <section class="disk-section">
+      <div class="glass-card disk-card">
+        <div class="disk-info">
+          <h2>C Drive Usage</h2>
+          <div class="disk-stats">
+            <div class="stat">
+              <div class="stat-value" id="disk-used">--</div>
+              <div class="stat-label">Used</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="disk-free">--</div>
+              <div class="stat-label">Free</div>
+            </div>
+            <div class="stat">
+              <div class="stat-value" id="disk-total">--</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </div>
+          <div class="disk-bar-wrap">
+            <div class="disk-bar">
+              <div class="disk-bar-fill" id="disk-bar-fill"></div>
+            </div>
+            <span class="disk-percent" id="disk-percent">0%</span>
+          </div>
+        </div>
+        <div class="donut-wrap">
+          <canvas id="donut-chart" width="160" height="160"></canvas>
+          <div class="donut-center">
+            <span id="donut-label-used">--</span>
+            <small>Used</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scan Section -->
+    <section class="scan-section">
+      <div class="section-header">
+        <div>
+          <h2>Select Scan Types</h2>
+          <p class="section-sub">Check the types you want to scan, then click <strong>Scan</strong>.</p>
+        </div>
+        <div class="scan-header-actions">
+          <button id="btn-check-all" class="btn btn-ghost">Check All</button>
+          <button id="btn-uncheck-all" class="btn btn-ghost">Uncheck All</button>
+          <button id="btn-scan" class="btn btn-primary" disabled>
+            <span>🔍</span> Scan Selected
+          </button>
+        </div>
+      </div>
+
+      <div class="scan-grid" id="scan-grid">
+        <!-- Scan cards inserted by JS -->
+      </div>
+    </section>
+
+    <!-- Progress Bar -->
+    <div id="progress-wrap" class="progress-wrap hidden">
+      <div class="glass-card progress-card">
+        <div class="progress-header">
+          <span class="spinner"></span>
+          <span id="progress-msg">Scanning...</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Results Section -->
+    <section id="results-section" class="results-section hidden">
+      <div class="glass-card">
+        <div class="results-header">
+          <div class="results-title">
+            <h2 id="results-title">Scan Results</h2>
+            <span class="badge" id="results-count">0 files</span>
+            <span class="badge badge-size" id="results-size">0 MB</span>
+          </div>
+          <div class="results-actions">
+            <button id="btn-select-all" class="btn btn-ghost">Select All</button>
+            <button id="btn-deselect-all" class="btn btn-ghost">Deselect All</button>
+            <button id="btn-delete" class="btn btn-danger" disabled>
+              🗑️ Move to Recycle Bin (<span id="selected-count">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Selected Summary -->
+        <div id="selected-summary" class="selected-summary hidden">
+          Selected <strong id="sel-count">0</strong> files,
+          total <strong id="sel-size">0 MB</strong>
+        </div>
+
+        <!-- File Table -->
+        <div class="table-wrap">
+          <table class="file-table">
+            <thead>
+              <tr>
+                <th class="col-check"><input type="checkbox" id="chk-all" /></th>
+                <th>File Path</th>
+                <th class="col-size">Size</th>
+                <th class="col-date">Modified</th>
+              </tr>
+            </thead>
+            <tbody id="file-list">
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Confirm Delete Modal -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div class="modal glass-card">
+      <div class="modal-icon">🗑️</div>
+      <h3>Move to Recycle Bin</h3>
+      <p id="modal-desc">Files will be moved to the Recycle Bin and can be restored at any time.</p>
+      <div class="modal-actions">
+        <button id="btn-cancel" class="btn btn-ghost">Cancel</button>
+        <button id="btn-confirm" class="btn btn-danger">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

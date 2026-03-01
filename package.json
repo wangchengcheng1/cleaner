@@ -1,0 +1,18 @@
+{
+  "name": "c-drive-cleaner",
+  "version": "1.0.0",
+  "description": "Windows C Drive Cleaner - Web UI",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "ws": "^8.16.0",
+    "trash": "^8.1.1",
+    "systeminformation": "^5.22.5",
+    "glob": "^11.0.0"
+  }
+}
