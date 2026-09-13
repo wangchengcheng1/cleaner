@@ -28,7 +28,7 @@ A local web-based tool for Windows 11 to scan junk files and safely move them to
 
 ```bash
 cd e:\code\cleaner
-npm install
+bun install
 node server.js
 ```
 
@@ -106,7 +106,7 @@ No. Everything runs locally. No data is sent anywhere.
 
 ```bash
 cd e:\code\cleaner
-npm install
+bun install
 node server.js
 ```
 
@@ -184,7 +184,7 @@ Windows 11 向けのローカル Web ベースの C ドライブクリーナー�
 
 ```bash
 cd e:\code\cleaner
-npm install
+bun install
 node server.js
 ```
 
